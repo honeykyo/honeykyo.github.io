@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>연령세부계층별 상대적 빈곤율 및 소득 지수 (2011-2025)</title>
+  <title>Relative Poverty Rate & Income Index by Age Group (2011–2025)</title>
   <link rel="stylesheet" href="Example2.css">
   <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
@@ -15,68 +15,90 @@
   </div>
 
   <script>
+    // translate labels from Korean to English
+    const ageLabelTransform = [
+      {
+        "calculate":
+          "datum['연령계층'] === '76세이상' ? '76+' : " +
+          "datum['연령계층'] === '66~75세' ? '66–75' : " +
+          "datum['연령계층'] === '51~65세' ? '51–65' : " +
+          "datum['연령계층'] === '41~50세' ? '41–50' : " +
+          "datum['연령계층'] === '26~40세' ? '26–40' : " +
+          "datum['연령계층'] === '18~25세' ? '18–25' : " +
+          "datum['연령계층'] === '0~17세' ? '0–17' : datum['연령계층']",
+        "as": "age_group"
+      }
+    ];
+
     const colorScale = {
-      domain: ["76세이상", "66~75세", "51~65세", "41~50세", "26~40세", "18~25세", "0~17세"],
+      domain: ["76+", "66–75", "51–65", "41–50", "26–40", "18–25", "0–17"],
       range:  ["#d62728", "#ff7f0e", "#bdbdbd", "#bdbdbd", "#bdbdbd", "#bdbdbd", "#bdbdbd"]
     };
 
-    // [차트 1] 상대적 빈곤율 (2011-2025)
+    // [Chart 1] Relative Poverty Rate (2011-2025)
     const povertySpec = {
       "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
       "title": {
-        "text": "연령세부계층별 상대적 빈곤율 (2011-2025)",
-        "subtitle": "고령층(66세 이상)의 격차와 76세 이상의 고착화 (출처: KOSIS)"
+        "text": "Relative Poverty Rate by Age Group (2011–2025)",
+        "subtitle": "Persistent gap between older adults (66+) and younger cohorts (Source: KOSIS)"
       },
       "width": 460,
       "height": 340,
       "data": { "url": "poverty_by_age.json" },
+      "transform": ageLabelTransform,
       "mark": { "type": "line", "point": true },
       "encoding": {
-        "x": { "field": "year", "type": "ordinal", "title": "연도" },
-        "y": { "field": "value", "type": "quantitative", "title": "상대적 빈곤율 (%)" },
-        "color": { "field": "연령계층", "type": "nominal", "title": "연령계층", "scale": colorScale },
+        "x": { "field": "year", "type": "ordinal", "title": "Year" },
+        "y": { "field": "value", "type": "quantitative", "title": "Relative Poverty Rate (%)" },
+        "color": { "field": "age_group", "type": "nominal", "title": "Age Group", "scale": colorScale },
         "strokeWidth": {
           "condition": {
-            "test": "datum['연령계층'] === '76세이상' || datum['연령계층'] === '66~75세'",
+            "test": "datum.age_group === '76+' || datum.age_group === '66–75'",
             "value": 3
           },
           "value": 1.2
         },
         "tooltip": [
-          { "field": "year", "title": "연도" },
-          { "field": "연령계층", "title": "연령계층" },
-          { "field": "value", "title": "빈곤율(%)", "format": ".1f" }
+          { "field": "year", "title": "Year" },
+          { "field": "age_group", "title": "Age Group" },
+          { "field": "value", "title": "Poverty Rate (%)", "format": ".1f" }
         ]
       }
     };
 
-    // [차트 2] 균등화 처분가능소득 지수 (2011=100)
+    // [Chart 2] Equivalised Disposable Income Index (2011=100)
     const incomeSpec = {
       "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
       "title": {
-        "text": "연령세부계층별 균등화 처분가능소득 지수 (2011=100)",
-        "subtitle": "2011년 대비 상대적 소득 성장 속도 비교 (출처: KOSIS)"
+        "text": "Equivalised Disposable Income Index by Age Group (2011=100)",
+        "subtitle": "Relative income growth speed since 2011 (Source: KOSIS)"
       },
       "width": 460,
       "height": 340,
       "data": { "url": "income_by_age.json" },
+      "transform": ageLabelTransform,
       "mark": { "type": "line", "point": true },
       "encoding": {
-        "x": { "field": "year", "type": "ordinal", "title": "연도" },
-        "y": { "field": "index_2011", "type": "quantitative", "title": "소득 지수 (2011=100)", "scale": { "zero": false } },
-        "color": { "field": "연령계층", "type": "nominal", "title": "연령계층", "scale": colorScale },
+        "x": { "field": "year", "type": "ordinal", "title": "Year" },
+        "y": {
+          "field": "index_2011",
+          "type": "quantitative",
+          "title": "Income Index (2011=100)",
+          "scale": { "zero": false }
+        },
+        "color": { "field": "age_group", "type": "nominal", "title": "Age Group", "scale": colorScale },
         "strokeWidth": {
           "condition": {
-            "test": "datum['연령계층'] === '76세이상' || datum['연령계층'] === '66~75세'",
+            "test": "datum.age_group === '76+' || datum.age_group === '66–75'",
             "value": 3
           },
           "value": 1.2
         },
         "tooltip": [
-          { "field": "year", "title": "연도" },
-          { "field": "연령계층", "title": "연령계층" },
-          { "field": "index_2011", "title": "지수(2011=100)", "format": ".1f" },
-          { "field": "value", "title": "소득(만원)", "format": "," }
+          { "field": "year", "title": "Year" },
+          { "field": "age_group", "title": "Age Group" },
+          { "field": "index_2011", "title": "Index (2011=100)", "format": ".1f" },
+          { "field": "value", "title": "Income (10k KRW)", "format": "," }
         ]
       }
     };
