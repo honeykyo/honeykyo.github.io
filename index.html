@@ -3,6 +3,97 @@
 
 
 <head>
+    <title>Page Title</title>
+        <link rel="stylesheet" href="Example2.css">
+ <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+ <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+ <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+
+
+<body>
+  <div style="display: flex; flex-wrap: wrap; gap: 32px; justify-content: center;">
+  <div id="vis-poverty"></div>
+  <div id="vis-income"></div>
+</div>
+<script>
+  const colorScale = {
+    domain: ["76세이상", "66~75세", "51~65세", "41~50세", "26~40세", "18~25세", "0~17세"],
+    range:  ["#d62728", "#ff7f0e", "#bdbdbd", "#bdbdbd", "#bdbdbd", "#bdbdbd", "#bdbdbd"]
+  };
+
+  // [차트 1] 상대적 빈곤율 (2011-2025)
+  const povertySpec = {
+    "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+    "title": {
+      "text": "연령세부계층별 상대적 빈곤율 (2011-2025)",
+      "subtitle": "고령층(66세 이상)의 격차와 76세 이상의 고착화 (출처: KOSIS)"
+    },
+    "width": 460,
+    "height": 340,
+    "data": { "url": "poverty_by_age.json" },
+    "mark": { "type": "line", "point": true },
+    "encoding": {
+      "x": { "field": "year", "type": "ordinal", "title": "연도" },
+      "y": { "field": "value", "type": "quantitative", "title": "상대적 빈곤율 (%)" },
+      "color": { "field": "연령계층", "type": "nominal", "title": "연령계층", "scale": colorScale },
+      "strokeWidth": {
+        "condition": {
+          "test": "datum['연령계층'] === '76세이상' || datum['연령계층'] === '66~75세'",
+          "value": 3
+        },
+        "value": 1.2
+      },
+      "tooltip": [
+        { "field": "year", "title": "연도" },
+        { "field": "연령계층", "title": "연령계층" },
+        { "field": "value", "title": "빈곤율(%)", "format": ".1f" }
+      ]
+    }
+  };
+
+  // [차트 2] 균등화 처분가능소득 지수 (2011=100)
+  const incomeSpec = {
+    "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+    "title": {
+      "text": "연령세부계층별 균등화 처분가능소득 지수 (2011=100)",
+      "subtitle": "2011년 대비 상대적 소득 성장 속도 비교 (출처: KOSIS)"
+    },
+    "width": 460,
+    "height": 340,
+    "data": { "url": "income_by_age.json" },
+    "mark": { "type": "line", "point": true },
+    "encoding": {
+      "x": { "field": "year", "type": "ordinal", "title": "연도" },
+      "y": { "field": "index_2011", "type": "quantitative", "title": "소득 지수 (2011=100)", "scale": { "zero": false } },
+      "color": { "field": "연령계층", "type": "nominal", "title": "연령계층", "scale": colorScale },
+      "strokeWidth": {
+        "condition": {
+          "test": "datum['연령계층'] === '76세이상' || datum['연령계층'] === '66~75세'",
+          "value": 3
+        },
+        "value": 1.2
+      },
+      "tooltip": [
+        { "field": "year", "title": "연도" },
+        { "field": "연령계층", "title": "연령계층" },
+        { "field": "index_2011", "title": "지수(2011=100)", "format": ".1f" },
+        { "field": "value", "title": "소득(만원)", "format": "," }
+      ]
+    }
+  };
+
+  vegaEmbed('#vis-poverty', povertySpec);
+  vegaEmbed('#vis-income', incomeSpec);
+</script>
+</body>
+</html>
+=======
+<!DOCTYPE html>
+<html>
+
+
+<head>
     <title>CC1: Index Page</title>
         <link rel="stylesheet" href="Example2.css">
 </head>
