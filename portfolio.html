@@ -1,174 +1,144 @@
-
-
 <!-- This is Hyunkyo LIM's Portfolio page of PP 434 Practice. -->
-
 <!DOCTYPE html>
-<html> 
-    <!-- HTML is heirarchial: tags like this define elements on the page. 
-    Each tag does something different. For example:
-        - The <html> tag defines the whole document.
-        - The <h1> tag defines a large heading
-        - The <p> tag defines a paragraph
-        - Tags appear as an opening <div> and closing </div> pair
-    -->
-
-<head>     
+<html>
+<!-- HTML is heirarchial: tags like this define elements on the page. Each tag does something different. For example:
+    - The <html> tag defines the whole document.
+    - The <h1> tag defines a large heading
+    - The <p> tag defines a paragraph
+    - Tags appear as an opening <div> and closing </div> pair
+-->
+<head>
     <link rel="stylesheet" type="text/css" href="Example3.css">
-    <title>My Portfolio</title> 
-
+    <title>My Portfolio</title>
     <!-- vega-lite library which I am using to make graphs -->
     <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
-
     <style>
-        #chartGrid { display: flex; }
+        #chartGrid {
+            display: flex;
+        }
     </style>
 </head>
 
-<body> 
-<!-- This is a header, the largest text on the page -->
-    <h1 class="big" style="margin-bottom: 0px;"> 
+<body>
+    <!-- This is a header, the largest text on the page -->
+    <h1 class="big" style="margin-bottom: 0px;">
         LSE PP434 Portfolio : Hyunkyo LIM
     </h1>
     <p style="margin-top: 0px; color: darkblue">
         <!-- I'm setting the margin to 0px so the header and author name are close together -->
-        Hyunkyo LIM | <a href="https://www.linkedin.com/in/hyunkyo-lim">LinkedIn</a> | 
-        <a href="https://www.github.com/honeykyo">GitHub</a>
+        Hyunkyo LIM | <a href="https://www.linkedin.com/in/hyunkyo-lim">LinkedIn</a> | <a href="https://www.github.com/honeykyo">GitHub</a>
     </p>
-    <h3 class="small"> 
-      <!-- I have added a class to the header called "small" which I can use to style it in the CSS -->
-        This page acts as my portfolio of data visualisation work for the PP434 course. 
+    <h3 class="small">
+        <!-- I have added a class to the header called "small" which I can use to style it in the CSS -->
+        This page acts as my portfolio of data visualisation work for the PP434 course.
     </h3>
 
-      <!-- portfolio challenge week1 -->
+    <!-- portfolio challenge week1 -->
     <section>
         <div class="chart-description">
             <h2>Section 1: A basic chart</h2>
-            <p> This is a simple chart from our repo.
+            <p>
+                This is a simple chart from our repo.
             </p>
             <div style="display: flex; gap:20px;">
-            <figure id="Location1"></figure> 
-            <figure id="Location2"></figure>
-                </div> <!--end of chart description-->
+                <figure id="Location1"></figure>
+                <figure id="Location2"></figure>
+            </div>
+        </div> <!--end of chart description-->
     </section>
 
     <!-- portfolio challenge week2 -->
     <section>
         <div class="chart-description">
             <h2>Section 2: A more complex chart</h2>
-            <p> This is a more complex chart with additional features. I made it by using github repo and vega-lite.
+            <p>
+                This is a more complex chart with additional features. I made it by using github repo and vega-lite.
             </p>
-           <div style="display: flex; gap:20px;">
-        <figure id="Location3"></figure>
-        <figure id="Location4"></figure>
+            <div style="display: flex; gap:20px;">
+                <figure id="Location3"></figure>
+                <figure id="Location4"></figure>
+            </div>
         </div> <!--end of chart description-->
     </section>
 
-  <!-- portfolio challenge week3 -->
-   <section>
-     <h2>Section 3: Policy Debate</h2>
-  
-  <!-- Description of a policy topic -->
-  <p><b>Policy Topic:</b> Should the Bank of England cut interest rates to boost GDP growth, or maintain high rates to combat UK inflation?</p>
-  <div class="chart-grid" style="display: flex; gap: 20px; flex-wrap: wrap;">
-    <figure id="Location5"></figure>
-    <figure id="Location6"></figure>
-  </div>
-  
-  <!-- Analysis Commentary (25 words or less) -->
-  <p><b>Commentary:</b> While falling inflation suggests room for rate cuts, stagnant GDP growth highlights the trade-off between controlling prices and supporting economic activity.</p>
-</section>
-   </section>
+    <!-- portfolio challenge week3 -->
+    <section>
+        <h2>Section 3: Policy Debate</h2>
+        <!-- Description of a policy topic -->
+        <p><b>Policy Topic:</b> Should the Bank of England cut interest rates to boost GDP growth, or maintain high rates to combat UK inflation?</p>
 
-   <!-- JavaScript Execution -->
-<script>
-  // ---- week1 charts ----
-  let figure_1_spec = "https://raw.githubusercontent.com/EconomicsObservatory/courses/main/2/s2_chart2.json";
-  vegaEmbed('#Location1', figure_1_spec);
+        <div class="chart-grid" style="display: flex; gap: 20px; flex-wrap: nowrap;">
+            <figure id="Location5"></figure>
+            <figure id="Location6"></figure>
+        </div>
 
-  let figure_2_spec = "wk1_chart2.json"; 
-  vegaEmbed('#Location2', figure_2_spec);
+        <!-- Analysis Commentary (25 words or less) -->
+        <p><b>Commentary:</b> While falling inflation suggests room for rate cuts, stagnant GDP growth highlights the trade-off between controlling prices and supporting economic activity.</p>
+    </section>
 
-  // ---- week2 charts ----
-  // 2-1: UK Chocolate Price Index 
-let figure_3_spec = {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "width": 350,
-  "height": 250,
-  "title": {
-    "text": "UK Chocolate Price Index",
-    "subtitle": "Consumer Price Index over time",
-    "subtitleFontSize": 10
-  },
-  "data": {
-    "url": "https://raw.githubusercontent.com/honeykyo/honeykyo.github.io/refs/heads/main/UK_choc_priceindex.csv",
-    "format": {"type": "csv"}
-  },
-  "mark": {
-    "type": "line",
-    "point": true,
-    "color": "#18A136"
-  },
-  "encoding": {
-    "x": {
-      "field": "date",
-      "type": "quantitative",
-      "title": "Year"
-    },
-    "y": {
-      "field": "CPI_choc",
-      "type": "quantitative",
-      "title": "CPI Index"
-    }
-  }
-};
+    <!-- JavaScript Execution -->
+    <script>
+        // ---- week1 charts ----
+        let figure_1_spec = "https://raw.githubusercontent.com/EconomicsObservatory/courses/main/2/s2_chart2.json";
+        vegaEmbed('#Location1', figure_1_spec);
 
-vegaEmbed('#Location3', figure_3_spec);
+        let figure_2_spec = "wk1_chart2.json";
+        vegaEmbed('#Location2', figure_2_spec);
 
-  // 2-2: GDP Growth and copper price
-  let figure_4_spec = "wk2_chart2.json";
-  vegaEmbed('#Location4', figure_4_spec);
-  // 3-1: UK Inflation Trend
-let figure_5_spec = {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "title": {
-    "text": "UK Macroeconomic Indicator 1",
-    "subtitle": "Source: Economics Observatory API",
-    "subtitleFontSize": 10
-  },
-  "width": 320,
-  "height": 220,
-  "data": {
-    "url": "https://raw.githubusercontent.com/EconomicsObservatory/courses/main/2/s2_chart2.json"
-  },
-  "mark": { "type": "line", "color": "#E6224B" },
-  "encoding": {
-    "x": { "field": "date", "type": "temporal", "title": "Date" },
-    "y": { "field": "value", "type": "quantitative", "title": "Value" }
-  }
-};
-vegaEmbed('#Location5', figure_5_spec);
+        // ---- week2 charts ----
+        // 2-1: UK Chocolate Price Index
+        let figure_3_spec = {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "width": 350,
+            "height": 250,
+            "title": {
+                "text": "UK Chocolate Price Index",
+                "subtitle": "Consumer Price Index over time",
+                "subtitleFontSize": 10
+            },
+            "data": {
+                "url": "https://raw.githubusercontent.com/honeykyo/honeykyo.github.io/refs/heads/main/UK_choc_priceindex.csv",
+                "format": {"type": "csv"}
+            },
+            "mark": {"type": "line", "point": true, "color": "#18A136"},
+            "encoding": {
+                "x": {"field": "date", "type": "quantitative", "title": "Year"},
+                "y": {"field": "CPI_choc", "type": "quantitative", "title": "CPI Index"}
+            }
+        };
+        vegaEmbed('#Location3', figure_3_spec);
 
-// 3-2: UK Price Index
-let figure_6_spec = {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "title": {
-    "text": "UK Consumer Price Trend",
-    "subtitle": "Source: ONS / GitHub Raw",
-    "subtitleFontSize": 10
-  },
-  "width": 320,
-  "height": 220,
-  "data": {
-    "url": "https://raw.githubusercontent.com/honeykyo/honeykyo.github.io/refs/heads/main/UK_choc_priceindex.csv"
-  },
-  "mark": { "type": "line", "color": "#0063AF", "point": true },
-  "encoding": {
-    "x": { "field": "date", "type": "quantitative", "scale": { "zero": false }, "title": "Year" },
-    "y": { "field": "CPI_choc", "type": "quantitative", "title": "Price Index" }
-  }
-};
-vegaEmbed('#Location6', figure_6_spec);
+        // 2-2: GDP Growth and copper price
+        let figure_4_spec = "wk2_chart2.json";
+        vegaEmbed('#Location4', figure_4_spec);
 
-</script>
+        // ---- week3 charts ----
+        // 3-1: UK Inflation Trend (URL 직접 연결)
+        let figure_5_spec = "https://raw.githubusercontent.com/EconomicsObservatory/courses/main/2/s2_chart2.json";
+        vegaEmbed('#Location5', figure_5_spec);
+
+        // 3-2: UK Price Index
+        let figure_6_spec = {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "title": {
+                "text": "UK Consumer Price Trend",
+                "subtitle": "Source: ONS / GitHub Raw",
+                "subtitleFontSize": 10
+            },
+            "width": 320,
+            "height": 220,
+            "data": {
+                "url": "https://raw.githubusercontent.com/honeykyo/honeykyo.github.io/refs/heads/main/UK_choc_priceindex.csv"
+            },
+            "mark": {"type": "line", "color": "#0063AF", "point": true},
+            "encoding": {
+                "x": {"field": "date", "type": "quantitative", "scale": {"zero": false}, "title": "Year"},
+                "y": {"field": "CPI_choc", "type": "quantitative", "title": "Price Index"}
+            }
+        };
+        vegaEmbed('#Location6', figure_6_spec);
+    </script>
+</body>
+</html>
