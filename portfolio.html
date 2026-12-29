@@ -65,6 +65,22 @@
         </div> <!--end of chart description-->
     </section>
 
+  <!-- portfolio challenge week3 -->
+   <section>
+     <h2>Section 3: Policy Debate</h2>
+  
+  <!-- Description of a policy topic->
+  <p><b>Policy Topic:</b> Should the Bank of England cut interest rates to boost GDP growth, or maintain high rates to combat UK inflation?</p>
+  <div class="chart-grid" style="display: flex; gap: 20px; flex-wrap: wrap;">
+    <figure id="Location5"></figure>
+    <figure id="Location6"></figure>
+  </div>
+  
+  <!-- Analysis Commentary (25 words or less) -->
+  <p><b>Commentary:</b> While falling inflation suggests room for rate cuts, stagnant GDP growth highlights the trade-off between controlling prices and supporting economic activity.</p>
+</section>
+   </section>
+
    <!-- JavaScript Execution -->
 <script>
   // ---- week1 charts ----
@@ -113,4 +129,46 @@ vegaEmbed('#Location3', figure_3_spec);
   // 2-2: GDP Growth and copper price
   let figure_4_spec = "wk2_chart2.json";
   vegaEmbed('#Location4', figure_4_spec);
+  // 3-1: UK Inflation Trend
+let figure_5_spec = {
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "UK Macroeconomic Indicator 1",
+    "subtitle": "Source: Economics Observatory API",
+    "subtitleFontSize": 10
+  },
+  "width": 320,
+  "height": 220,
+  "data": {
+    "url": "https://raw.githubusercontent.com/EconomicsObservatory/courses/main/2/s2_chart2.json"
+  },
+  "mark": { "type": "line", "color": "#E6224B" },
+  "encoding": {
+    "x": { "field": "date", "type": "temporal", "title": "Date" },
+    "y": { "field": "value", "type": "quantitative", "title": "Value" }
+  }
+};
+vegaEmbed('#Location5', figure_5_spec);
+
+// 3-2: UK Price Index
+let figure_6_spec = {
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "UK Consumer Price Trend",
+    "subtitle": "Source: ONS / GitHub Raw",
+    "subtitleFontSize": 10
+  },
+  "width": 320,
+  "height": 220,
+  "data": {
+    "url": "https://raw.githubusercontent.com/honeykyo/honeykyo.github.io/refs/heads/main/UK_choc_priceindex.csv"
+  },
+  "mark": { "type": "line", "color": "#0063AF", "point": true },
+  "encoding": {
+    "x": { "field": "date", "type": "quantitative", "scale": { "zero": false }, "title": "Year" },
+    "y": { "field": "CPI_choc", "type": "quantitative", "title": "Price Index" }
+  }
+};
+vegaEmbed('#Location6', figure_6_spec);
+
 </script>
