@@ -115,30 +115,73 @@
         vegaEmbed('#Location4', figure_4_spec);
 
         // ---- week3 charts ----
-        // 3-1: UK Inflation Trend (URL 직접 연결)
-        let figure_5_spec = "https://raw.githubusercontent.com/EconomicsObservatory/courses/main/2/s2_chart2.json";
-        vegaEmbed('#Location5', figure_5_spec);
+       // 3-1: UK Inflation Rate (CPI, %)
+let figure_5_spec = {
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "UK Inflation Rate (CPI)",
+    "subtitle": "Annual percentage change (%) — illustrative ONS trend",
+    "subtitleFontSize": 10
+  },
+  "width": 300,
+  "height": 220,
+  "data": {
+    "values": [
+      {"year": 2018, "rate": 2.5},
+      {"year": 2019, "rate": 1.8},
+      {"year": 2020, "rate": 0.9},
+      {"year": 2021, "rate": 2.6},
+      {"year": 2022, "rate": 9.1},
+      {"year": 2023, "rate": 7.3},
+      {"year": 2024, "rate": 2.5},
+      {"year": 2025, "rate": 2.2}
+    ]
+  },
+  "mark": {"type": "line", "point": true, "color": "#D62728"},
+  "encoding": {
+    "x": {"field": "year", "type": "ordinal", "title": "Year"},
+    "y": {"field": "rate", "type": "quantitative", "title": "Inflation (%)"},
+    "tooltip": [
+      {"field": "year", "title": "Year"},
+      {"field": "rate", "title": "CPI (%)"}
+    ]
+  }
+};
+vegaEmbed('#Location5', figure_5_spec);
 
-        // 3-2: UK Price Index
-        let figure_6_spec = {
-            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-            "title": {
-                "text": "UK Consumer Price Trend",
-                "subtitle": "Source: ONS / GitHub Raw",
-                "subtitleFontSize": 10
-            },
-            "width": 320,
-            "height": 220,
-            "data": {
-                "url": "https://raw.githubusercontent.com/honeykyo/honeykyo.github.io/refs/heads/main/UK_choc_priceindex.csv"
-            },
-            "mark": {"type": "line", "color": "#0063AF", "point": true},
-            "encoding": {
-                "x": {"field": "date", "type": "quantitative", "scale": {"zero": false}, "title": "Year"},
-                "y": {"field": "CPI_choc", "type": "quantitative", "title": "Price Index"}
-            }
-        };
-        vegaEmbed('#Location6', figure_6_spec);
+// 3-2: UK Real GDP Growth (%)
+let figure_6_spec = {
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "UK Real GDP Growth",
+    "subtitle": "Annual percentage change (%) — illustrative ONS trend",
+    "subtitleFontSize": 10
+  },
+  "width": 300,
+  "height": 220,
+  "data": {
+    "values": [
+      {"year": 2018, "growth": 1.4},
+      {"year": 2019, "growth": 1.6},
+      {"year": 2020, "growth": -10.3},
+      {"year": 2021, "growth": 8.6},
+      {"year": 2022, "growth": 4.3},
+      {"year": 2023, "growth": 0.3},
+      {"year": 2024, "growth": 0.9},
+      {"year": 2025, "growth": 1.1}
+    ]
+  },
+  "mark": {"type": "bar", "color": "#0063AF"},
+  "encoding": {
+    "x": {"field": "year", "type": "ordinal", "title": "Year"},
+    "y": {"field": "growth", "type": "quantitative", "title": "GDP Growth (%)"},
+    "tooltip": [
+      {"field": "year", "title": "Year"},
+      {"field": "growth", "title": "GDP Growth (%)"}
+    ]
+  }
+};
+vegaEmbed('#Location6', figure_6_spec);
     </script>
 </body>
 </html>
