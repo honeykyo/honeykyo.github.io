@@ -77,7 +77,24 @@
         <!-- Analysis Commentary (25 words or less) -->
         <p><b>Commentary:</b> While falling inflation suggests room for rate cuts, stagnant GDP growth highlights the trade-off between controlling prices and supporting economic activity.</p>
     </section>
+<!-- portfolio challenge week4 -->
+<section>
+  <h2>CC4. Replication: Re-create and Improve</h2>
 
+  <!-- 1. Original Chart Image -->
+  <p><b>Original Chart:</b></p>
+  <img src="pp434 cc4 original graph.PNG" alt="Original chart" style="max-width: 350px; height: auto;">
+
+  <!-- 2. Replicated & Improved Vega-Lite Charts -->
+  <div class="chart-grid" style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 15px;">
+    <figure id="Location7"></figure>
+    <figure id="Location8"></figure>
+  </div>
+
+  <!-- 3. Explanation (25 words or fewer) -->
+  <p><b>Improvements:</b> Removed cluttered background and gridlines, added a clear subtitle with source attribution, sorted bars by value, and applied high-contrast colours.</p>
+</section>
+    
     <!-- JavaScript Execution -->
     <script>
         // ---- week1 charts ----
@@ -182,6 +199,138 @@ let figure_6_spec = {
   }
 };
 vegaEmbed('#Location6', figure_6_spec);
+// ---- week4 charts ----        
+// 4-1: Replicated Chart (BBC style)
+let figure_7_spec = {
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "UK's growth forecast to slow next year",
+    "subtitle": "Annual real GDP growth forecasts for G7 countries, 2026 and 2027",
+    "anchor": "start"
+  },
+  "width": 320,
+  "height": 260,
+  "background": "#FFFFFF",
+  "data": {
+    "values": [
+      {"country": "US", "year": "2026", "growth": 2.5},
+      {"country": "US", "year": "2027", "growth": 2.4},
+      {"country": "Canada", "year": "2026", "growth": 0.9},
+      {"country": "Canada", "year": "2027", "growth": 1.5},
+      {"country": "UK", "year": "2026", "growth": 1.6},
+      {"country": "UK", "year": "2027", "growth": 1.2},
+      {"country": "Germany", "year": "2026", "growth": 1.0},
+      {"country": "Germany", "year": "2027", "growth": 1.0},
+      {"country": "Japan", "year": "2026", "growth": 0.9},
+      {"country": "Japan", "year": "2027", "growth": 0.8},
+      {"country": "Italy", "year": "2026", "growth": 0.8},
+      {"country": "Italy", "year": "2027", "growth": 0.6},
+      {"country": "France", "year": "2026", "growth": 0.2},
+      {"country": "France", "year": "2027", "growth": 0.5}
+    ]
+  },
+  "mark": "bar",
+  "encoding": {
+    "y": {
+      "field": "country",
+      "type": "nominal",
+      "sort": ["US", "Canada", "UK", "Germany", "Japan", "Italy", "France"],
+      "title": null
+    },
+    "yOffset": {"field": "year"},
+    "x": {
+      "field": "growth",
+      "type": "quantitative",
+      "title": null,
+      "axis": {"grid": false, "labels": false, "ticks": false}
+    },
+    "color": {
+      "field": "year",
+      "type": "nominal",
+      "scale": {
+        "domain": ["2026", "2027"],
+        "range": ["#6BA3D6", "#004065"]
+      },
+      "legend": {"title": null, "orient": "top"}
+    }
+  }
+};
+vegaEmbed('#Location7', figure_7_spec);     
+        
+// 4-2: Improved Chart (cleaner layout, sorted by 2027 forecast, high-contrast colors & tooltips)
+let figure_8_spec = {
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "G7 Real GDP Growth Forecasts: 2026 vs. 2027",
+    "subtitle": "Annual percentage change (%) | Source: IMF / OECD (Illustrative)",
+    "anchor": "start",
+    "subtitleFontSize": 10
+  },
+  "width": 320,
+  "height": 260,
+  "background": "#FFFFFF",
+  "view": {"stroke": null},
+  "data": {
+    "values": [
+      {"country": "US", "year": "2026", "growth": 2.5},
+      {"country": "US", "year": "2027", "growth": 2.4},
+      {"country": "Canada", "year": "2026", "growth": 0.9},
+      {"country": "Canada", "year": "2027", "growth": 1.5},
+      {"country": "UK", "year": "2026", "growth": 1.6},
+      {"country": "UK", "year": "2027", "growth": 1.2},
+      {"country": "Germany", "year": "2026", "growth": 1.0},
+      {"country": "Germany", "year": "2027", "growth": 1.0},
+      {"country": "Japan", "year": "2026", "growth": 0.9},
+      {"country": "Japan", "year": "2027", "growth": 0.8},
+      {"country": "Italy", "year": "2026", "growth": 0.8},
+      {"country": "Italy", "year": "2027", "growth": 0.6},
+      {"country": "France", "year": "2026", "growth": 0.2},
+      {"country": "France", "year": "2027", "growth": 0.5}
+    ]
+  },
+  "encoding": {
+    "y": {
+      "field": "country",
+      "type": "nominal",
+      "sort": "-x",
+      "title": null,
+      "axis": {"domain": false, "ticks": false}
+    },
+    "x": {
+      "field": "growth",
+      "type": "quantitative",
+      "title": "Real GDP Growth (%)",
+      "axis": {"gridDash": [4, 4]}
+    }
+  },
+  "layer": [
+    {
+      "mark": {"type": "line", "color": "#CBD5E1", "strokeWidth": 2},
+      "encoding": {"detail": {"field": "country"}}
+    },
+    {
+      "mark": {"type": "circle", "size": 90},
+      "encoding": {
+        "color": {
+          "field": "year",
+          "type": "nominal",
+          "scale": {
+            "domain": ["2026", "2027"],
+            "range": ["#6BA3D6", "#004065"]
+          },
+          "legend": {"title": "Year", "orient": "top"}
+        },
+        "tooltip": [
+          {"field": "country", "title": "Country"},
+          {"field": "year", "title": "Year"},
+          {"field": "growth", "title": "GDP Growth (%)"}
+        ]
+      }
+    }
+  ]
+};
+vegaEmbed('#Location8', figure_8_spec);
+        
     </script>
 </body>
 </html>
